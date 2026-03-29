@@ -2,7 +2,11 @@
 
 ## Project Overview
 
-A comprehensive AI-enabled platform for managing education access policies with role-based access control for administrators, institutions (teachers), and students. The system features smooth animations, multi-step registration, and interconnected authentication.
+A comprehensive AI-enabled platform for managing education access policies with role-based access control for administrators, institutions (teachers), and students. The system features smooth animations, multi-step registration, interconnected authentication, and **fully functional data flow between all portals**.
+
+**🔗 All modules are interconnected**: Changes made by admins are visible to teachers, and policy updates immediately affect student access. See [SYSTEM_GUIDE.md](./SYSTEM_GUIDE.md) for complete interconnection details.
+
+**📊 Pre-loaded with sample data**: 15 resources, 3 active policies, 40+ access logs, and AI recommendations ready to explore.
 
 ## Features
 
