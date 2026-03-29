@@ -19,6 +19,7 @@ import {
   Bell, 
   LogOut,
   User,
+  TrendingUp,
 } from 'lucide-react';
 import { getUnreadNotificationCount } from '@/db/api';
 
@@ -29,6 +30,7 @@ interface StudentLayoutProps {
 const navigation = [
   { name: 'Dashboard', href: '/student/dashboard', icon: LayoutDashboard },
   { name: 'Resource Library', href: '/student/resources', icon: BookOpen },
+  { name: 'My Progress', href: '/student/progress', icon: TrendingUp },
   { name: 'Notifications', href: '/student/notifications', icon: Bell },
 ];
 

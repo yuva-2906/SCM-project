@@ -13,6 +13,7 @@ import AdminPolicyManagement from './pages/admin/AdminPolicyManagement';
 import SystemSettings from './pages/admin/SystemSettings';
 import AdminNotifications from './pages/admin/AdminNotifications';
 import InstitutionManagement from './pages/admin/InstitutionManagement';
+import AdminReports from './pages/admin/AdminReports';
 
 // Institution pages
 import InstitutionDashboard from './pages/institution/InstitutionDashboard';
@@ -20,11 +21,13 @@ import InstitutionPolicyManagement from './pages/institution/InstitutionPolicyMa
 import AIRecommendations from './pages/institution/AIRecommendations';
 import ResourceMonitoring from './pages/institution/ResourceMonitoring';
 import InstitutionNotifications from './pages/institution/InstitutionNotifications';
+import StudentManagement from './pages/institution/StudentManagement';
 
 // Student pages
 import StudentDashboard from './pages/student/StudentDashboard';
 import ResourceLibrary from './pages/student/ResourceLibrary';
 import StudentNotifications from './pages/student/StudentNotifications';
+import StudentProgress from './pages/student/StudentProgress';
 
 interface RouteConfig {
   name: string;
@@ -97,6 +100,12 @@ const routes: RouteConfig[] = [
     element: <AdminNotifications />,
     visible: false,
   },
+  {
+    name: 'Admin Reports',
+    path: '/admin/reports',
+    element: <AdminReports />,
+    visible: false,
+  },
   // Institution routes
   {
     name: 'Institution Dashboard',
@@ -108,6 +117,12 @@ const routes: RouteConfig[] = [
     name: 'Institution Policy Management',
     path: '/institution/policies',
     element: <InstitutionPolicyManagement />,
+    visible: false,
+  },
+  {
+    name: 'Student Management',
+    path: '/institution/students',
+    element: <StudentManagement />,
     visible: false,
   },
   {
@@ -139,6 +154,12 @@ const routes: RouteConfig[] = [
     name: 'Resource Library',
     path: '/student/resources',
     element: <ResourceLibrary />,
+    visible: false,
+  },
+  {
+    name: 'My Progress',
+    path: '/student/progress',
+    element: <StudentProgress />,
     visible: false,
   },
   {

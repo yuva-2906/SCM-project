@@ -44,20 +44,38 @@ A comprehensive AI-enabled platform for managing education access policies with 
   - Manage institution details and descriptions
   - View all institutions in the system
 - **Policy Management**: View and manage all policies across institutions
+- **Reports & Analytics**: Comprehensive system analytics
+  - Users by role distribution
+  - Policies by status breakdown
+  - Export functionality (JSON format)
+  - Visual charts and progress bars
+  - Real-time statistics
 - **System Settings**: Configure session timeout, password rules, lockout settings
 - **Notifications**: System-wide alerts and policy updates
 
 #### Institution/Teacher Portal
 - **Dashboard** with institution-specific metrics
-- Policy Management: Create and manage access policies for students
-- AI Recommendations: AI-powered policy optimization suggestions
-- Resource Monitoring: Track resource access and usage statistics
-- Notifications: Policy updates and AI recommendation alerts
+- **Student Management**: View and manage enrolled students
+  - Filter by status (active/inactive)
+  - Search by name, username, or email
+  - View student statistics and enrollment dates
+  - Track active vs inactive students
+- **Policy Management**: Create and manage access policies for students
+- **AI Recommendations**: AI-powered policy optimization suggestions
+- **Resource Monitoring**: Track resource access and usage statistics
+- **Notifications**: Policy updates and AI recommendation alerts
 
 #### Student Portal
 - **Dashboard** with accessible resource categories
-- Resource Library: Browse and access educational resources based on assigned policies
-- Notifications: Policy changes affecting student access
+- **Resource Library**: Browse and access educational resources based on assigned policies
+- **My Progress**: Track learning journey and achievements
+  - View total resources accessed
+  - Weekly and monthly activity statistics
+  - Progress towards learning goals
+  - Achievement badges (First Steps, Active Learner, Dedicated Student, Master Scholar)
+  - Recent activity timeline
+  - Completion percentage tracking
+- **Notifications**: Policy changes affecting student access
 
 ### Animations & Visual Enhancements
 

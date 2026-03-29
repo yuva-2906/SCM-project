@@ -22,6 +22,7 @@ import {
   LogOut,
   User,
   Building2,
+  BarChart3,
 } from 'lucide-react';
 import { getUnreadNotificationCount } from '@/db/api';
 
@@ -34,6 +35,7 @@ const navigation = [
   { name: 'User Management', href: '/admin/users', icon: Users },
   { name: 'Institutions', href: '/admin/institutions', icon: Building2 },
   { name: 'Policy Management', href: '/admin/policies', icon: FileText },
+  { name: 'Reports & Analytics', href: '/admin/reports', icon: BarChart3 },
   { name: 'System Settings', href: '/admin/settings', icon: Settings },
   { name: 'Notifications', href: '/admin/notifications', icon: Bell },
 ];

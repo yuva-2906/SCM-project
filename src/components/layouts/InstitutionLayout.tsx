@@ -21,6 +21,7 @@ import {
   Bell, 
   LogOut,
   User,
+  Users,
 } from 'lucide-react';
 import { getUnreadNotificationCount } from '@/db/api';
 
@@ -30,6 +31,7 @@ interface InstitutionLayoutProps {
 
 const navigation = [
   { name: 'Dashboard', href: '/institution/dashboard', icon: LayoutDashboard },
+  { name: 'Students', href: '/institution/students', icon: Users },
   { name: 'Policy Management', href: '/institution/policies', icon: FileText },
   { name: 'AI Recommendations', href: '/institution/recommendations', icon: Lightbulb },
   { name: 'Resource Monitoring', href: '/institution/monitoring', icon: BarChart3 },
