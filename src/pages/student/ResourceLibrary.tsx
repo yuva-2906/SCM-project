@@ -12,11 +12,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Search, BookOpen, FileText, Video, Download, Eye, Lock } from 'lucide-react';
+import { Search, BookOpen, FileText, Video, Download, Eye, Lock, RefreshCw } from 'lucide-react';
 import { getResourcesForStudent, logResourceAccess, getStudentActivePolicy } from '@/db/api';
 import { useAuth } from '@/contexts/AuthContext';
 import type { Resource } from '@/types';
 import { toast } from 'sonner';
+import { useMultipleRealtimeSubscriptions } from '@/hooks/useRealtime';
 
 export default function ResourceLibrary() {
   const { profile } = useAuth();
@@ -31,6 +32,35 @@ export default function ResourceLibrary() {
       loadResources();
     }
   }, [profile?.id]);
+
+  // Real-time subscriptions for resources, policies, and student_policies
+  useMultipleRealtimeSubscriptions([
+    {
+      table: 'resources',
+      onUpdate: () => {
+        console.log('Resources updated');
+        if (profile?.id) loadResources();
+      },
+    },
+    {
+      table: 'student_policies',
+      onUpdate: () => {
+        console.log('Student policies updated');
+        if (profile?.id) {
+          loadResources();
+          toast.info('Your access policy has been updated');
+        }
+      },
+      filter: profile?.id ? { column: 'student_id', value: profile.id } : undefined,
+    },
+    {
+      table: 'policies',
+      onUpdate: () => {
+        console.log('Policies updated');
+        if (profile?.id) loadResources();
+      },
+    },
+  ]);
 
   const loadResources = async () => {
     if (!profile?.id) return;

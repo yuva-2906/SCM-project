@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
@@ -17,6 +17,7 @@ import { toast } from 'sonner';
 import { getAllInstitutions } from '@/db/api';
 import { UserCircle, GraduationCap, Building2, Shield, ArrowRight, ArrowLeft } from 'lucide-react';
 import type { UserRole, Institution } from '@/types';
+import { useRealtimeSubscription } from '@/hooks/useRealtime';
 
 type SignUpStep = 'role' | 'details';
 
@@ -33,6 +34,12 @@ export default function SignUpPage() {
   const [error, setError] = useState('');
   const { signUpWithUsername } = useAuth();
   const navigate = useNavigate();
+
+  // Real-time subscription to institutions
+  useRealtimeSubscription('institutions', () => {
+    console.log('Institutions updated, reloading...');
+    loadInstitutions();
+  });
 
   const roleOptions = [
     {

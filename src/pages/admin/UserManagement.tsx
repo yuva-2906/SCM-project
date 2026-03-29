@@ -40,12 +40,13 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Search, UserPlus, Edit, Trash2, CheckCircle, XCircle } from 'lucide-react';
+import { Search, UserPlus, Edit, Trash2, CheckCircle, XCircle, RefreshCw } from 'lucide-react';
 import { getAllProfiles, getAllInstitutions, updateUserRole, deactivateUser, activateUser } from '@/db/api';
 import { supabase } from '@/db/supabase';
 import type { Profile, Institution, UserRole } from '@/types';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
+import { useRealtimeSubscription } from '@/hooks/useRealtime';
 
 export default function UserManagement() {
   const [users, setUsers] = useState<Profile[]>([]);
@@ -71,6 +72,13 @@ export default function UserManagement() {
   useEffect(() => {
     loadData();
   }, []);
+
+  // Real-time subscription to profiles table
+  useRealtimeSubscription('profiles', () => {
+    console.log('Profiles changed, reloading...');
+    loadData();
+    toast.info('User list updated');
+  });
 
   const loadData = async () => {
     try {

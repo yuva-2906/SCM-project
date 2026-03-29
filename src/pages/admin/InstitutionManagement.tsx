@@ -23,11 +23,12 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Plus, Pencil, Trash2, Building2 } from 'lucide-react';
+import { Plus, Pencil, Trash2, Building2, RefreshCw } from 'lucide-react';
 import { getAllInstitutions, createInstitution, updateInstitution, deleteInstitution } from '@/db/api';
 import type { Institution } from '@/types';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
+import { useRealtimeSubscription } from '@/hooks/useRealtime';
 
 export default function InstitutionManagement() {
   const [institutions, setInstitutions] = useState<Institution[]>([]);
@@ -43,6 +44,13 @@ export default function InstitutionManagement() {
   useEffect(() => {
     loadInstitutions();
   }, []);
+
+  // Real-time subscription to institutions table
+  useRealtimeSubscription('institutions', () => {
+    console.log('Institutions changed, reloading...');
+    loadInstitutions();
+    toast.info('Institutions updated');
+  });
 
   const loadInstitutions = async () => {
     try {
@@ -129,23 +137,35 @@ export default function InstitutionManagement() {
           <div>
             <h2 className="text-3xl font-bold tracking-tight">Institution Management</h2>
             <p className="text-muted-foreground mt-2">
-              Manage educational institutions in the system
+              Manage educational institutions in the system • Real-time updates enabled
             </p>
           </div>
-          <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
-            <DialogTrigger asChild>
-              <Button className="transition-all duration-300 hover:scale-105">
-                <Plus className="mr-2 h-4 w-4" />
-                Add Institution
-              </Button>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>Create New Institution</DialogTitle>
-                <DialogDescription>
-                  Add a new educational institution to the system
-                </DialogDescription>
-              </DialogHeader>
+          <div className="flex gap-2">
+            <Button 
+              variant="outline"
+              onClick={() => {
+                setLoading(true);
+                loadInstitutions();
+              }}
+              className="transition-all duration-300 hover:scale-105"
+            >
+              <RefreshCw className="mr-2 h-4 w-4" />
+              Refresh
+            </Button>
+            <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
+              <DialogTrigger asChild>
+                <Button className="transition-all duration-300 hover:scale-105">
+                  <Plus className="mr-2 h-4 w-4" />
+                  Add Institution
+                </Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Create New Institution</DialogTitle>
+                  <DialogDescription>
+                    Add a new educational institution to the system
+                  </DialogDescription>
+                </DialogHeader>
               <div className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="create-name">Institution Name *</Label>
@@ -175,6 +195,7 @@ export default function InstitutionManagement() {
               </DialogFooter>
             </DialogContent>
           </Dialog>
+          </div>
         </div>
 
         <Card className="animate-scale-in" style={{ animationDelay: '0.1s' }}>
